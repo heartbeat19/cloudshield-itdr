@@ -1,0 +1,49 @@
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "ReadCloudTrailLogs",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject"
+            ],
+            "Resource": "arn:aws:s3:::<CLOUDTRAIL_LOG_BUCKET>/*"
+        },
+        {
+            "Sid": "WriteForensicEvidenceVault",
+            "Effect": "Allow",
+            "Action": [
+                "s3:PutObject"
+            ],
+            "Resource": "arn:aws:s3:::<FORENSIC_VAULT_BUCKET>/*"
+        },
+        {
+            "Sid": "WriteIncidentLedger",
+            "Effect": "Allow",
+            "Action": [
+                "dynamodb:PutItem"
+            ],
+            "Resource": "arn:aws:dynamodb:<AWS_REGION>:<AWS_ACCOUNT_ID>:table/cloudshield-incidents"
+        },
+        {
+            "Sid": "PublishSOCAlerts",
+            "Effect": "Allow",
+            "Action": [
+                "sns:Publish"
+            ],
+            "Resource": "arn:aws:sns:<AWS_REGION>:<AWS_ACCOUNT_ID>:cloudshield-itdr-alerts"
+        },
+        {
+            "Sid": "AutoContainCompromisedIAMUsers",
+            "Effect": "Allow",
+            "Action": [
+                "iam:GetUser",
+                "iam:ListAccessKeys",
+                "iam:ListAttachedUserPolicies",
+                "iam:UpdateAccessKey",
+                "iam:PutUserPolicy"
+            ],
+            "Resource": "arn:aws:iam::<AWS_ACCOUNT_ID>:user/*"
+        }
+    ]
+}
